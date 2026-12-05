@@ -1,4 +1,4 @@
-# Muheeb Ur Rehman — Learning Atlas
+# Muheeb Ur Rehman — Portfolio
 
 A static portfolio for Python, web-development learning, personal projects and fragrance reviews.
 
@@ -15,7 +15,7 @@ The Warden is labeled as an AI-assisted personal project. MIT OpenCourseWare is 
 
 ## Stack
 
-Semantic HTML, responsive CSS and dependency-free browser JavaScript. System fonts, a custom SVG topic diagram and progressive enhancements keep the site lightweight. Repository search, filters, email copying and résumé printing enhance normal links; the core site works without JavaScript.
+Semantic HTML, responsive CSS and dependency-free browser JavaScript. The visual system alternates charcoal and warm-white sections, with numbered navigation, strong typography and a small orange accent. Two locally hosted, licensed display-font files keep the site independent of third-party font requests. Repository search, filters, email copying and résumé printing enhance normal links; the core site works without JavaScript.
 
 ## Validate and package
 
