@@ -40,6 +40,10 @@ jobs:
         with:
           path: _site
 
+      # The Pages deployment API can lag behind a completed artifact upload.
+      - name: Allow artifact metadata to propagate
+        run: sleep 20
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
