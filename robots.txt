@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muheebkamran.github.io/Muheeb.Portfolio/sitemap.xml
