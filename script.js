@@ -152,7 +152,9 @@
 const checks = document.querySelector('.checks');
 if (checks) {
   checks.addEventListener('change', () => {
-    document.querySelector('.screen progress').value = checks.querySelectorAll(':checked').length;
+    const count = checks.querySelectorAll(":checked").length;
+    document.querySelector(".screen progress").value = count;
+    document.querySelector(".meter").textContent = count + "/3";
   });
 }
 
@@ -183,10 +185,10 @@ function setupMotion() {
       const rect=scene.getBoundingClientRect();
       const t=motion.matches ? 0 : clamp((rect.top+rect.height/2-innerHeight/2)/innerHeight*1.6);
       const sign=i%2 ? -1 : 1;
-      scene.style.setProperty('--tilt',(6+t*31-y*5)+'deg');
-      scene.style.setProperty('--turn',sign*(-9+t*33+x*7)+'deg');
-      scene.style.setProperty('--spin',sign*(-3+t*14)+'deg');
-      scene.style.setProperty('--fan',(97-13*Math.abs(t))+'%');
+      scene.style.setProperty('--tilt',(3+t*13-y*4)+'deg');
+      scene.style.setProperty('--turn',sign*(-5+t*14+x*6)+'deg');
+      scene.style.setProperty('--spin',sign*(-2+t*6)+'deg');
+      scene.style.setProperty('--fan',(93-20*Math.abs(t))+'%');
     });
   }
   function update(){if(!frame) frame=requestAnimationFrame(paint)}
@@ -215,6 +217,9 @@ if(numberControl) numberControl.addEventListener('input',()=>{
   const n = numberControl.valueAsNumber;
   document.querySelector('#operand').textContent = n;
   document.querySelector('output[for="number"]').value = n*n;
+  const dot = document.querySelector(".plot circle");
+  dot.setAttribute("cx", 50 + n * .9);
+  dot.setAttribute("cy", 95 - 90 * (n / 50) ** 2);
 });
 
 // Each face matches a link in document order. Keep rotation continuous across 360°.
@@ -253,4 +258,19 @@ if(dial){
     }
   });
   dial.hidden=false;
+}
+
+// Keep tilt local to the preview, with a stable hit area.
+const fineMotion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+for (const poster of document.querySelectorAll('.poster')) {
+  poster.addEventListener('pointermove', event => {
+    if (!fineMotion.matches) return;
+    const rect = poster.getBoundingClientRect();
+    poster.style.setProperty('--pitch', (0.5 - (event.clientY - rect.top) / rect.height) * 28 + 'deg');
+    poster.style.setProperty('--yaw', ((event.clientX - rect.left) / rect.width - 0.5) * 36 + 'deg');
+  });
+  poster.addEventListener('pointerleave', () => {
+    poster.style.removeProperty('--pitch');
+    poster.style.removeProperty('--yaw');
+  });
 }
