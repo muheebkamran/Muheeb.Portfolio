@@ -71,9 +71,9 @@ def destination(document, url):
 
 
 def main():
-    pages = [ROOT / "index.html", *(ROOT / "projects").rglob("*.html"), *(ROOT / "resume").rglob("*.html")]
-    if len(pages) != 10:
-        print(f"Expected 10 site pages, found {len(pages)}", file=sys.stderr)
+    pages = [ROOT / "socials" / "index.html", ROOT / "index.html", *(ROOT / "projects").rglob("*.html"), *(ROOT / "resume").rglob("*.html")]
+    if len(pages) != 11:
+        print(f"Expected 11 site pages, found {len(pages)}", file=sys.stderr)
         return 1
     documents = {}
     for path in pages:

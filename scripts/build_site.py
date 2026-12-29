@@ -6,7 +6,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
 FILES = ("index.html", "style.css", "theme.css", "script.js", "favicon.svg", "robots.txt", "sitemap.xml")
-DIRECTORIES = ("projects", "resume", "fonts")
+DIRECTORIES = ("projects", "resume", "socials", "fonts")
 
 
 def main():
