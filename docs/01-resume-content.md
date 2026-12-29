@@ -1,6 +1,6 @@
 # Confirmed résumé and website content
 
-Wording grounded in facts confirmed in this chat and [audited sources](00-source-of-truth.md). The user's later instruction authorized building and deploying the website. Implemented résumé: [resume/index.html](../resume/index.html). Unprovided optional facts remain omitted.
+Wording grounded in facts confirmed in this chat and [audited sources](00-source-of-truth.md). The user's later instruction authorized building and deploying the website. Implemented résumé: [public/resume/index.html](../public/resume/index.html). Unprovided optional facts remain omitted.
 
 ## Muheeb Ur Rehman
 

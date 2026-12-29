@@ -24,13 +24,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate website
+      - name: Package and validate public website
         run: |
+          python3 scripts/build_site.py
           python3 scripts/check_site.py
-          node --check script.js
-
-      - name: Package public website
-        run: python3 scripts/build_site.py
+          node --check _site/script.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

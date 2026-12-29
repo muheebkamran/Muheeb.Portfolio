@@ -13,18 +13,28 @@ A static portfolio for Python, web-development learning, personal projects and f
 
 The Warden is labeled as an AI-assisted personal project. MIT OpenCourseWare is described as independent study, without implying enrollment or certification. Instagram content links to [@muheebreviews](https://www.instagram.com/muheebreviews/).
 
-## Stack
+## Where to edit
 
-Semantic HTML, responsive CSS and dependency-free browser JavaScript. The visual system alternates charcoal and warm-white sections, with numbered navigation, strong typography and a small orange accent. The reference site's Sofia Sans Extra Condensed, Manrope and Geist Mono font families are hosted locally under their Open Font Licenses. Repository search, filters, email copying and résumé printing enhance normal links; the core site works without JavaScript.
+The site uses plain HTML, CSS and JavaScript. Every path inside `public/` maps to the same path under the portfolio URL.
+
+- `public/index.html` holds the homepage and interactive project demos.
+- `public/projects/` contains the gallery and one directory per project.
+- `public/socials/` and `public/resume/` hold the other standalone pages.
+- `public/style.css`, `public/theme.css` and `public/script.js` provide shared styles and behavior.
+- `public/images/` and `public/fonts/` contain published assets and font licenses.
+- `assets/originals/` holds source artwork excluded from deployment. This repository is public.
+- `scripts/` packages and checks the site. Never edit the generated `_site/` directory.
+
+Keep drafts outside `public/`. Add each new page as a directory with an `index.html` and update `public/sitemap.xml`. The build preserves relative links and rejects hidden files and symlinks.
 
 ## Validate and package
 
 Requires Python 3.10+ and Node.js for the syntax check; no frontend package installation is required.
 
 ```sh
-python3 scripts/check_site.py
-node --check script.js
 python3 scripts/build_site.py
+python3 scripts/check_site.py
+node --check _site/script.js
 python3 -m http.server 3000 --directory _site
 ```
 
@@ -32,7 +42,7 @@ For GitHub Pages path testing, serve the parent directory and visit `/Muheeb.Por
 
 ## Deployment
 
-A push to `main` runs the GitHub Pages workflow. It validates local destinations and document structure, checks JavaScript syntax, then packages only public website files into `_site/`. Planning documents, agent skills and scripts are not included in the deployed website.
+A push to `main` runs the GitHub Pages workflow. It packages `public/` into `_site/`, then checks the packaged routes, links, document structure and JavaScript syntax. Planning documents, agent skills and scripts are not included in the deployed website.
 
 ## Planning and specialist skills
 

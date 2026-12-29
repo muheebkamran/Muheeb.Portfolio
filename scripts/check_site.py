@@ -3,9 +3,10 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
+from xml.etree import ElementTree
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "_site"
 BASE_PATH = "/Muheeb.Portfolio/"
 
 
@@ -71,9 +72,20 @@ def destination(document, url):
 
 
 def main():
-    pages = [ROOT / "socials" / "index.html", ROOT / "index.html", *(ROOT / "projects").rglob("*.html"), *(ROOT / "resume").rglob("*.html")]
-    if len(pages) != 11:
-        print(f"Expected 11 site pages, found {len(pages)}", file=sys.stderr)
+    pages = sorted(ROOT.rglob("*.html"))
+    sitemap = ROOT / "sitemap.xml"
+    if not sitemap.is_file():
+        print("Missing _site/sitemap.xml. Run python3 scripts/build_site.py first.", file=sys.stderr)
+        return 1
+    routes = set()
+    for location in ElementTree.parse(sitemap).iterfind(".//{*}loc"):
+        url = urlsplit(location.text)
+        if not url.path.startswith(BASE_PATH) or not url.path.endswith("/"):
+            print(f"Invalid sitemap route: {location.text}", file=sys.stderr)
+            return 1
+        routes.add(ROOT / url.path.removeprefix(BASE_PATH) / "index.html")
+    if not pages or routes != set(pages):
+        print(f"Sitemap and packaged pages differ: {routes ^ set(pages)}", file=sys.stderr)
         return 1
     documents = {}
     for path in pages:
