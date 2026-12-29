@@ -270,26 +270,13 @@ h1,h2,h3,.brand{font-optical-sizing:none}
 .art-warden,#warden .scene{background:radial-gradient(at 24% 5%,#ffab6e,#ff6829 65%,#e7470b)}
 .art-web,#web .scene{background:radial-gradient(at 24% 5%,#ede1ff,#c4a5fa 65%,#a37de3)}
 .art-python,#python .scene{background:radial-gradient(at 24% 5%,#ffedac,#ffd349 65%,#f6ac20)}
-.poster>div{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--pitch,9deg)) rotateY(var(--yaw,-15deg)) rotateZ(-10deg);transition:transform .35s ease-out}
-.poster i{position:absolute;display:grid;place-items:center;background:linear-gradient(130deg,#38373c,#161518);color:#cbfb64;inset:19% 24%;border-radius:12cqw;box-shadow:inset 0 1px 2px #ffffff88,0 1.6cqw #151419,0 6cqw 8cqw #35101845;font:800 38cqw/1 var(--sans);transition:transform .5s cubic-bezier(.2,.85,.22,1.2)}
-.art-warden i:first-child{transform:translate(-22%,16%);background:#a43411;color:transparent}
-.art-warden i:nth-child(2){transform:translate(-11%,8%) translateZ(12px);background:#fff3de;color:transparent}
-.art-warden i:last-child{transform:translateZ(24px)}
-.art-web i{inset:24% 21%;border-radius:4cqw;background:#ffce3a;color:#221e29;font:800 24cqw/1 var(--serif);padding-top:6cqw;letter-spacing:-.08em;box-shadow:0 0 0 .7cqw,0 2cqw,0 6cqw 8cqw #35101845}
-.art-web i:before,.device.pages a:before{content:"•••";position:absolute;inset:0 0 auto;padding-left:3cqw;border-bottom:1px solid;text-align:left;font:700 4cqw/1.6 var(--mono);letter-spacing:0}
-.art-web i:first-child{transform:translate(18%,-16%) rotate(17deg);background:#fff9ed}
-.art-web i:nth-child(2){transform:translate(9%,-8%) rotate(9deg);background:#a789f7}
-.art-web i:last-child{transform:translateZ(16px)}
-.art-python i{inset:23% 17%;border-radius:6cqw;color:#ff996d;font:700 30cqw/1 var(--mono);letter-spacing:-.14em;padding-right:5cqw}
+.device.pages a:before{content:"•••";position:absolute;inset:0 0 auto;padding-left:3cqw;border-bottom:1px solid;text-align:left;font:700 4cqw/1.6 var(--mono);letter-spacing:0}
 @media(prefers-reduced-motion:no-preference){
-.posters a:is(:hover,:focus-visible,:active) i:last-child{transform:translateZ(56px) translate(6%,-6%) rotate(9deg)}
-.posters a:is(:hover,:focus-visible,:active) .art-web i:first-child{transform:translate(24%,-23%) rotate(28deg)}
-.posters a:is(:hover,:focus-visible,:active) .art-warden i:first-child{transform:translate(-31%,24%) rotate(-12deg)}
 .screen progress::-webkit-progress-value{transition:width .35s}
 .device.pages a:is(:hover,:focus-visible){translate:0 -3cqw}
 @view-transition{navigation:auto}
 }
-@media(max-width:760px){.posters{grid-template-columns:1fr;gap:32px}.poster{aspect-ratio:1.65}.poster>div{width:72%;height:100%;container-type:inline-size}.art-web i{font-size:17cqw}.art-python i{font-size:22cqw}.art-warden i{font-size:27cqw}}
+@media(max-width:760px){.posters{grid-template-columns:1fr;gap:32px}}
 #directory-heading{scroll-margin-top:32px}
 .scene .device{position:relative}
 .screen .meter{float:right;color:#cbfb64;font:600 4cqw var(--mono);margin-top:6cqw}
@@ -307,4 +294,18 @@ h1,h2,h3,.brand{font-optical-sizing:none}
   .posters a:nth-child(2){animation-delay:90ms}
   .posters a:nth-child(3){animation-delay:180ms}
   @keyframes unfold{from{opacity:0;transform:perspective(900px) translateY(26px) rotateX(12deg)}}
+}
+
+/* Local captures keep the project sites independent of the gallery. */
+.poster{aspect-ratio:1.23}
+.poster>div{width:89%;border-radius:2cqw;overflow:hidden;background:#19191f;color:#eee;box-shadow:0 1cqw #37343c,0 5cqw 8cqw #24133255}
+.poster small{display:block;text-align:center;font:500 2.55cqw/3 var(--mono);position:relative}
+.poster small:before{content:"";position:absolute;left:3cqw;top:3cqw;width:1.5cqw;height:1.5cqw;border-radius:50%;background:#ff7963;box-shadow:2.6cqw 0 #ffcc51,5.2cqw 0 #7cd988}
+.poster img{display:block;width:100%;height:auto}
+.poster pre{margin:0;background:#24242d;padding:7cqw 3cqw;font:500 3.75cqw/1.8 var(--mono);color:#fff}
+.poster em{color:#ffac83;font-style:normal}
+@media(prefers-reduced-motion:no-preference){
+ .poster>div{transform:rotateX(var(--pitch,7deg)) rotateY(var(--yaw,-12deg)) rotateZ(-3deg);transition:transform .28s ease-out}
+ .art-web>div{transform:rotateX(var(--pitch,7deg)) rotateY(var(--yaw,12deg)) rotateZ(3deg)}
+ .posters a:is(:hover,:focus-visible,:active) .poster>div{transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) scale(1.045)}
 }

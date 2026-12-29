@@ -18,7 +18,7 @@ def main():
     for name in DIRECTORIES:
         shutil.copytree(ROOT / name, OUTPUT / name)
     (OUTPUT / "images").mkdir()
-    for image in ("character.png", "coding.png", "seated.png"):
+    for image in ("character.png", "coding.png", "seated.png", "warden.jpg", "construction.jpg"):
         shutil.copy2(ROOT / "images" / image, OUTPUT / "images" / image)
     (OUTPUT / ".nojekyll").touch()
     pages = list(OUTPUT.rglob("*.html"))
