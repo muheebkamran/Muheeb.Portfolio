@@ -147,3 +147,72 @@
     initialize();
   }
 })();
+
+// Keep the sample independent from the app and its data.
+const checks = document.querySelector('.checks');
+if (checks) {
+  checks.addEventListener('change', () => {
+    document.querySelector('.screen progress').value = checks.querySelectorAll(':checked').length;
+  });
+}
+
+function setupMotion() {
+  const stage = document.querySelector('.stage');
+  const keys = Array.from(document.querySelectorAll('.key'));
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = n => Math.max(-1, Math.min(1,n));
+  let x=0, y=0, frame=0;
+  function paint() {
+    frame=0;
+    const progress = motion.matches ? 0 : Math.min(1, scrollY / innerHeight);
+    document.documentElement.style.setProperty('--scroll',scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight));
+    if(stage) {
+      stage.classList.toggle('focused',progress>.11);
+      stage.style.setProperty('--lift',progress*90+'px');
+    }
+
+    keys.forEach((key,i)=>{
+      const direction = i%2 ? -1 : 1;
+      key.style.setProperty('--rx',(-20+y*24+progress*200*direction)+'deg');
+      key.style.setProperty('--ry',(28+x*36+progress*315*direction)+'deg');
+      key.style.setProperty('--dy',(-progress*(i+1)*64+y*10)+'px');
+      key.style.setProperty('--dx',(direction*x*17)+'px');
+    });
+    scenes.forEach((scene,i)=>{
+      const rect=scene.getBoundingClientRect();
+      const t=motion.matches ? 0 : clamp((rect.top+rect.height/2-innerHeight/2)/innerHeight*1.6);
+      const sign=i%2 ? -1 : 1;
+      scene.style.setProperty('--tilt',(6+t*31-y*5)+'deg');
+      scene.style.setProperty('--turn',sign*(-9+t*33+x*7)+'deg');
+      scene.style.setProperty('--spin',sign*(-3+t*14)+'deg');
+      scene.style.setProperty('--fan',(97-13*Math.abs(t))+'%');
+    });
+  }
+  function update(){if(!frame) frame=requestAnimationFrame(paint)}
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  window.addEventListener('pointermove',e=>{
+    if(motion.matches || e.pointerType==='touch') return;
+    x=2*e.clientX/innerWidth-1;
+    y=2*e.clientY/innerHeight-1;
+    update();
+  });
+  motion.addEventListener('change',()=>{x=y=0;update()});
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries) if(entry.isIntersecting){
+      entry.target.classList.add('enter');
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.case>div:first-child,.notes,.detail-panel,.repo-card,.assignment-card,.resume-section').forEach(el=>observer.observe(el));
+  paint();
+}
+setupMotion();
+
+const numberControl = document.querySelector('#number');
+if(numberControl) numberControl.addEventListener('input',()=>{
+  const n = numberControl.valueAsNumber;
+  document.querySelector('#operand').textContent = n;
+  document.querySelector('output[for="number"]').value = n*n;
+});
