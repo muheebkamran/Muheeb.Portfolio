@@ -216,3 +216,41 @@ if(numberControl) numberControl.addEventListener('input',()=>{
   document.querySelector('#operand').textContent = n;
   document.querySelector('output[for="number"]').value = n*n;
 });
+
+// Each face matches a link in document order. Keep rotation continuous across 360°.
+const dial=document.querySelector('.turntable');
+if(dial){
+  const links=[...document.querySelectorAll('.channels a')];
+  let turns=0, startX=null, dragged=false;
+  const rotate=steps=>{
+    turns+=steps;
+    dial.style.setProperty('--yaw',(-24-turns*90)+'deg');
+    const label=links[(turns%4+4)%4].querySelector('strong').textContent;
+    dial.setAttribute('aria-label',label+' logo. Rotate to the next logo');
+  };
+  links.forEach((link,i)=>{
+    const show=()=>rotate(((i-turns)%4+6)%4-2);
+    link.addEventListener('pointerenter',show);
+    link.addEventListener('focus',show);
+  });
+  dial.addEventListener('pointerdown',e=>{
+    startX=e.clientX;
+    dragged=false;
+    dial.setPointerCapture(e.pointerId);
+  });
+  dial.addEventListener('pointermove',e=>{
+    if(startX===null||Math.abs(e.clientX-startX)<38)return;
+    rotate(e.clientX<startX?1:-1);
+    startX=e.clientX;
+    dragged=true;
+  });
+  dial.addEventListener('lostpointercapture',()=>{startX=null});
+  dial.addEventListener('click',e=>{if(!dragged||!e.detail)rotate(1)});
+  dial.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      rotate(e.key==='ArrowRight'?1:-1);
+    }
+  });
+  dial.hidden=false;
+}
